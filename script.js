@@ -5,10 +5,13 @@ let lightThemeBtn = document.getElementById("lightThemeBtn");
 let bgImg = document.getElementById("bg-img");
 let todoList = document.querySelector(".todo-list");
 let addTodoInput = document.getElementById("addTodo");
+let tasksLeft = document.getElementById("tasksLeft");
+let allTasks = document.getElementById("allTasks");
+let activeTasks = document.getElementById("activeTasks");
+let completedTasks = document.getElementById("completedTasks");
+let clearBtn = document.querySelector(".clear");
 
-let todos = [
-    
-];
+let todos = [];
 
 
 
@@ -48,6 +51,8 @@ function appendToDiv(arr) {
         bullet.classList.toggle("checked");
         title.classList.toggle("slash");
         todo.completed = !todo.completed;
+        let unCompletedTasks = todos.filter(task => task.completed === false);
+        tasksLeft.textContent = unCompletedTasks.length;
         localStorage.setItem("todos", JSON.stringify(todos));
     });
 
@@ -85,4 +90,38 @@ addTodoInput.addEventListener("keydown", (e) => {
 // append todos to div
 todos = JSON.parse(localStorage.getItem("todos"));
 appendToDiv(todos);
+
+// append tasks left to html
+let unCompletedTasks = todos.filter(task => task.completed === false);
+tasksLeft.textContent = unCompletedTasks.length;
+
+
+// filter based on complete status
+allTasks.addEventListener("click", () => {
+    allTasks.style.color = "hsl(220, 98%, 61%)";
+    activeTasks.style.color = "hsl(237, 9%, 59%)";
+    completedTasks.style.color = "hsl(237, 9%, 59%)";
+
+    appendToDiv(todos);
+});
+
+activeTasks.addEventListener("click", () => {
+    activeTasks.style.color = "hsl(220, 98%, 61%)";
+    allTasks.style.color = "hsl(237, 9%, 59%)";
+    completedTasks.style.color = "hsl(237, 9%, 59%)";
+
+    const active = todos.filter(task => task.completed === false);
+    appendToDiv(active);
+});
+
+completedTasks.addEventListener("click", () => {
+    completedTasks.style.color = "hsl(220, 98%, 61%)";
+    activeTasks.style.color = "hsl(237, 9%, 59%)";
+    allTasks.style.color = "hsl(237, 9%, 59%)";
+
+    const completed = todos.filter(task => task.completed === true);
+    appendToDiv(completed);
+});
+
+
 

@@ -221,7 +221,7 @@
     cursor: pointer;
 }
 
-.footer .filter .active {
+.footer .filter p .active {
     color: var(--blue);
 }
 
