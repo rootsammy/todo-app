@@ -136,5 +136,10 @@ clearBtn.addEventListener("click", () => {
     appendToDiv(todos);
 })
 
+// Drag and drop using sortable js
+new Sortable(todoList, {
+    animation: 150,
+})
+
 
 

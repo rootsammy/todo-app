@@ -192,6 +192,10 @@
     color: var(--navy);
 }
 
+.todo:hover {
+    cursor: grab;
+}
+
 .todo::before {
     content: "";
     position: absolute;
