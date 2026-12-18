@@ -16,13 +16,14 @@
 <body>
 
  <div class="main">
-  <img src="./images/bg-desktop-light.jpg" alt="bg">
+  <img id="bg-img" src="./images/bg-desktop-light.jpg" alt="bg">
+  <div class="back"></div>
   <div class="todo-section">
     <div class="head">
       <h1>todo</h1>
       <button>
-        <i class="fa-solid fa-moon"></i>
-        <i class="fa-solid-fa-sun"></i>
+        <i id="darkThemeBtn" class="fa-solid fa-moon"></i>
+        <i id="lightThemeBtn" ="fa-regular fa-lightbulb">0</i>
       </button>
     </div>
     <div class="add-todo">
@@ -52,7 +53,7 @@
           <p>Active</p>
           <p>Completed</p>
         </div>
-        <p>Clear Completed</p>
+        <p class="clear">Clear Completed</p>
       </div>
     </div>
   </div>

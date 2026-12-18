@@ -2,9 +2,17 @@
     --white: hsl(0, 0%, 98%);
     --gray: hsla(238, 22%, 76%, 0.713);
     --light-gray: hsl(233, 11%, 84%);
-    --thick-gray: hsl(236, 9%, 61%);
+    --thick-gray: hsl(237, 9%, 59%);
     --navy: hsla(235, 19%, 35%, 0.845);
     --blue: hsl(220, 98%, 61%);
+    --bg: hsl(0, 0%, 98%);
+}
+
+.dark-mode {
+    --white: hsl(235, 24%, 19%);
+    --navy: hsla(0, 0%, 98%, 0.774);
+    --thick-gray: hsla(0, 2%, 82%, 0.927);
+    --bg: hsl(235, 21%, 11%);
 }
 
 /* ### Primary
@@ -47,11 +55,11 @@
 
 .main {
     display: flex;
-    justify-content: center;
     align-items: center;
     flex-direction: column;
     position: relative;
     gap: 50px;
+    height: 100vh;
 }
 
 .main img {
@@ -60,6 +68,16 @@
     top: 0;
     left: 0;
     width: 100%;
+    height: 35vh;
+}
+.main .back {
+    position: absolute;
+    z-index: -1000;
+    bottom: 0;
+    left: 0;
+    height: 65vh;
+    width: 100%;
+    background-color: var(--bg);
 }
 
 .todo-section {
@@ -80,13 +98,14 @@
 .todo-section .head h1 {
     text-transform: uppercase;
     letter-spacing: 10px;
-    color: var(--white);
+    color: #fff;
 }
 
 .todo-section .head button {
     border: none;
     outline: none;
     background-color: transparent;
+    transition: all 0.2s ease;
 }
 
 .todo-section .head button i {
@@ -94,12 +113,24 @@
     color: var(--white);
 }
 
+.todo-section .head button:hover {
+    cursor: pointer;
+}
+
+.todo-section .head button:active {
+    transform: scale(1.1);
+}
+
+#lightThemeBtn {
+    display: none;
+}
+
 .add-todo {
     width: 100%;
     background-color: var(--white);
     display: flex;
     align-items: center;
-    padding: 20px 15px;
+    padding: 20px 25px;
     border-radius: 6px;
     gap: 10px;
 }
@@ -107,7 +138,14 @@
 .add-todo input {
     border: none;
     outline: none;
-    /* width: 100%; */
+    width: 90%;
+    padding: 5px;
+    background-color: transparent;
+    color: var(--thick-gray);
+}
+
+.add-todo input::placeholder {
+    color: var(--thick-gray);
 }
 
 .bullet {
@@ -171,8 +209,16 @@
     font-weight: 700;
 }
 
+.footer .filter:hover {
+    cursor: pointer;
+}
+
 .footer .filter .active {
     color: var(--blue);
+}
+
+.footer .clear:hover {
+    cursor: pointer;
 }
 
 .drag-and-drop {
