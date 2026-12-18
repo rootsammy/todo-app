@@ -28,33 +28,21 @@
     </div>
     <div class="add-todo">
       <span class="bullet"></span>
-      <input type="text" placeholder="Create a new todo">
+      <input id="addTodo" type="text" placeholder="Create a new todo">
     </div>
-    <div class="todo-list">
-      <div class="todo">
-        <span class="bullet"></span>
-        <p>Jog around the park 3x</p>
+    <div class="todo-list-div">
+      <div class="todo-list">
+      
       </div>
-
-      <div class="todo">
-        <span class="bullet"></span>
-        <p>10 minutes meditation</p>
-      </div>
-
-      <div class="todo">
-        <span class="bullet"></span>
-        <p>Read for 1 hour</p>
-      </div>
-
-      <div class="footer">
-        <p>5 items left</p>
-        <div class="filter">
-          <p class="active">All</p>
-          <p>Active</p>
-          <p>Completed</p>
+        <div class="footer">
+          <p><span id="tasksLeft">5</span> items left</p>
+          <div class="filter">
+            <p class="active">All</p>
+            <p>Active</p>
+            <p>Completed</p>
+          </div>
+          <p class="clear">Clear Completed</p>
         </div>
-        <p class="clear">Clear Completed</p>
-      </div>
     </div>
   </div>
   <p class="drag-and-drop">Drag and drop to reorder list</p>
