@@ -62,7 +62,7 @@ function appendToDiv(arr) {
         title.classList.toggle("slash");
     }
 
-    todoList.prepend(task);
+        todoList.appendChild(task);
 });
 }
 
@@ -78,8 +78,11 @@ addTodoInput.addEventListener("keydown", (e) => {
             id: nextId,
             title: addTodoInput.value,
             completed: false,
+            cleared: false,
         }
 
+        todos = JSON.parse(localStorage.getItem("todos")) || [];
+        console.log(todos);
         todos.push(newTask);
         addTodoInput.value = "";
         appendToDiv(todos);
@@ -88,12 +91,13 @@ addTodoInput.addEventListener("keydown", (e) => {
 })
 
 // append todos to div
-todos = JSON.parse(localStorage.getItem("todos"));
+todos = JSON.parse(localStorage.getItem("todos")) || [];
+console.log("todos", todos)
 appendToDiv(todos);
 
 // append tasks left to html
 let unCompletedTasks = todos.filter(task => task.completed === false);
-tasksLeft.textContent = unCompletedTasks.length;
+tasksLeft.textContent = tasksLeft.textContent > 0 ? unCompletedTasks.length : 0;
 
 
 // filter based on complete status
@@ -122,6 +126,15 @@ completedTasks.addEventListener("click", () => {
     const completed = todos.filter(task => task.completed === true);
     appendToDiv(completed);
 });
+
+// clear completed tasks
+clearBtn.addEventListener("click", () => {
+    let completed = todos.filter(t => t.completed === false);
+    console.log(completed);
+    todos = completed;
+    localStorage.setItem("todos", JSON.stringify(todos));
+    appendToDiv(todos);
+})
 
 
 
